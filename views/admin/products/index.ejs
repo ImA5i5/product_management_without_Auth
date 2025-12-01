@@ -1,0 +1,63 @@
+<h1 class="text-3xl font-bold mb-6 text-gray-900 flex items-center justify-between">
+  Products
+  <a href="/admin/products/create" 
+     class="px-5 py-2 bg-indigo-600 text-white rounded-md shadow-md hover:bg-indigo-700 focus:ring-2 focus:ring-indigo-400 focus:outline-none transition">
+    + New Product
+  </a>
+</h1>
+
+<div class="overflow-hidden border border-gray-200 rounded-lg shadow">
+  <table class="min-w-full divide-y divide-gray-200">
+    <thead class="bg-gray-50">
+      <tr>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">Image</th>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">Name</th>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">Category</th>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">Price</th>
+        <th class="px-6 py-3 text-center text-sm font-semibold text-gray-700 uppercase tracking-wider">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-100 bg-white">
+      <% products.forEach((p, idx) => { %>
+        <tr class="hover:bg-gray-50 transition">
+          <!-- Product Image -->
+          <td class="px-6 py-4">
+            <% if (p.images && p.images.length) { %>
+              <img src="<%= p.images[0] %>" alt="<%= p.name %>" class="w-16 h-16 object-cover rounded border" />
+            <% } else { %>
+              <span class="text-gray-400 text-sm">No Image</span>
+            <% } %>
+          </td>
+
+          <!-- Product Name -->
+          <td class="px-6 py-4 text-sm text-gray-900 font-medium"><%= p.name %></td>
+
+          <!-- Category -->
+          <td class="px-6 py-4 text-sm text-gray-600">
+            <%= p.category ? p.category.name : '—' %>
+          </td>
+
+          <!-- Price -->
+          <td class="px-6 py-4 text-sm font-semibold text-indigo-700">
+            ₹ <%= p.price %>
+          </td>
+
+          <!-- Actions -->
+          <td class="px-6 py-4 flex items-center justify-center gap-2">
+            <a href="/admin/products/<%= p._id %>/edit" 
+               class="px-3 py-1.5 text-xs font-semibold bg-blue-50 text-blue-700 rounded-md hover:bg-blue-100 transition">
+              Edit
+            </a>
+            <form method="POST" 
+                  action="/admin/products/<%= p._id %>?_method=DELETE" 
+                  onsubmit="return confirm('Delete this product?')">
+              <button class="px-3 py-1.5 text-xs font-semibold bg-red-50 text-red-700 rounded-md hover:bg-red-100 transition">
+                Delete
+              </button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,55 @@
+
+
+<%- include('../partials/customerNavbar') %>
+
+<h1 class="text-3xl font-bold mb-6 mt-6">Explore Our Products</h1>
+
+<!-- Filter/Search Form -->
+<form method="GET" class="flex gap-4 mb-6 items-center">
+  <input 
+    type="text" 
+    name="q" 
+    placeholder="Search by keyword..." 
+    value="<%= q || '' %>" 
+    class="flex-1 border rounded p-2"
+  />
+  <select name="category" class="border rounded p-2">
+    <option value="">All Categories</option>
+    <% categories.forEach(c => { %>
+      <option value="<%= c._id %>" <%= (category==String(c._id)) ? 'selected' : '' %>>
+        <%= c.name %>
+      </option>
+    <% }) %>
+  </select>
+  <button class="px-4 py-2 bg-indigo-600 text-white rounded">Filter</button>
+</form>
+
+<!-- Product Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+  <% products.forEach(p => { %>
+    <div class="bg-white rounded-lg shadow hover:shadow-lg transition">
+      <% if (p.images && p.images.length) { %>
+        <img src="<%= p.images[0] %>" alt="<%= p.name %>" class="w-full h-48 object-cover rounded-t-lg" />
+      <% } else { %>
+        <div class="w-full h-48 bg-gray-200 flex items-center justify-center text-gray-500">
+          No Image
+        </div>
+      <% } %>
+      <div class="p-4">
+        <h3 class="text-lg font-bold mb-2">
+          <a href="/products/<%= p._id %>" class="hover:text-indigo-600"><%= p.name %></a>
+        </h3>
+        <p class="text-sm text-gray-600 mb-1"><%= p.category ? p.category.name : '' %></p>
+        <p class="text-xl font-semibold text-indigo-700">₹ <%= p.price %></p>
+        <a href="/products/<%= p._id %>" class="mt-3 inline-block px-3 py-1 bg-indigo-600 text-white rounded text-sm">
+          View Details
+        </a>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+<!-- If no products -->
+<% if (products.length === 0) { %>
+  <p class="text-gray-600 mt-6">No products found.</p>
+<% } %>

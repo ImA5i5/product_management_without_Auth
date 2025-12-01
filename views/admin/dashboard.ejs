@@ -1,0 +1,80 @@
+<h1 class="text-3xl font-bold mb-8 text-gray-900">Admin Dashboard</h1>
+
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+  <!-- Categories Count -->
+  <div class="bg-white p-6 rounded-lg shadow hover:shadow-md transition">
+    <div class="flex items-center justify-between">
+      <div>
+        <h3 class="text-sm font-medium text-gray-500">Categories</h3>
+        <p class="mt-2 text-2xl font-bold text-indigo-600"><%= categoryCount %></p>
+      </div>
+      <div class="bg-indigo-100 text-indigo-600 p-3 rounded-full">
+        📂
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Count -->
+  <div class="bg-white p-6 rounded-lg shadow hover:shadow-md transition">
+    <div class="flex items-center justify-between">
+      <div>
+        <h3 class="text-sm font-medium text-gray-500">Products</h3>
+        <p class="mt-2 text-2xl font-bold text-green-600"><%= productCount %></p>
+      </div>
+      <div class="bg-green-100 text-green-600 p-3 rounded-full">
+        🛍️
+      </div>
+    </div>
+  </div>
+
+  <!-- Placeholder for future (Users / Orders etc.) -->
+  <div class="bg-white p-6 rounded-lg shadow hover:shadow-md transition">
+    <div class="flex items-center justify-between">
+      <div>
+        <h3 class="text-sm font-medium text-gray-500">Users</h3>
+        <p class="mt-2 text-2xl font-bold text-yellow-600">—</p>
+      </div>
+      <div class="bg-yellow-100 text-yellow-600 p-3 rounded-full">
+        👤
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white p-6 rounded-lg shadow hover:shadow-md transition">
+    <div class="flex items-center justify-between">
+      <div>
+        <h3 class="text-sm font-medium text-gray-500">Orders</h3>
+        <p class="mt-2 text-2xl font-bold text-red-600">—</p>
+      </div>
+      <div class="bg-red-100 text-red-600 p-3 rounded-full">
+        📦
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Links -->
+<h2 class="text-xl font-semibold mb-4 text-gray-800">Quick Actions</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  <a href="/admin/categories" 
+     class="bg-white p-6 rounded-lg shadow hover:shadow-md transition flex flex-col items-center justify-center text-center">
+    <div class="text-4xl mb-2">📂</div>
+    <h3 class="text-lg font-medium text-gray-900">Manage Categories</h3>
+    <p class="text-sm text-gray-500">Create, edit, and organize product categories</p>
+  </a>
+
+  <a href="/admin/products" 
+     class="bg-white p-6 rounded-lg shadow hover:shadow-md transition flex flex-col items-center justify-center text-center">
+    <div class="text-4xl mb-2">🛍️</div>
+    <h3 class="text-lg font-medium text-gray-900">Manage Products</h3>
+    <p class="text-sm text-gray-500">Add, update, and manage your products</p>
+  </a>
+
+  <a href="/" 
+     class="bg-white p-6 rounded-lg shadow hover:shadow-md transition flex flex-col items-center justify-center text-center">
+    <div class="text-4xl mb-2">👀</div>
+    <h3 class="text-lg font-medium text-gray-900">View Store</h3>
+    <p class="text-sm text-gray-500">See how customers view your products</p>
+  </a>
+</div>
